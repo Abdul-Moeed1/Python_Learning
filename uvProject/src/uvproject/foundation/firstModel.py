@@ -1,5 +1,6 @@
-from pydantic import BaseModel , Field , field_validator , model_validator, computed_field 
+from pydantic import BaseModel , Field , field_validator , model_validator, computed_field , ConfigDict
 from typing import List, Dict , Optional 
+from datetime import datetime
 
 # class UserType(BaseModel):
 #     id: int
@@ -75,19 +76,85 @@ from typing import List, Dict , Optional
 # print(user)
 
 
-class Product(BaseModel):
-    price : int
-    quantity : int
+# class Product(BaseModel):
+#     price : int
+#     quantity : int
 
-    @computed_field
-    @property
-    def totalPrice(self) -> int:
-        return self.price * self.quantity
+#     @computed_field
+#     @property
+#     def totalPrice(self) -> int:
+#         return self.price * self.quantity
 
     
-inputValue = {"price" : "23" , "quantity" : "232" }
+# inputValue = {"price" : "23" , "quantity" : "232" }
 
-user = Product(**inputValue)
+# user = Product(**inputValue)
+# print(user)
+
+
+# class BookingModel(BaseModel):
+#     userId : int
+#     roomId: int
+#     nights: int = Field(..., ge=1)
+#     ratePerNight: float
+
+#     @computed_field
+#     @property
+#     def totalAmount(self) -> float :
+#         return self.nights * self.ratePerNight
+
+# inputValue = {"userId" : "23" ,"roomId" : "23" , "nights" : "1" ,"ratePerNight" : "1500" }
+
+# item = BookingModel(**inputValue)
+# print(item)
+
+
+# class Address(BaseModel):
+#     street: str
+#     city : str
+
+# class User(BaseModel):
+#     name: str
+#     address: Address
+
+# address = Address(**{"street" : "Multan Road" , "city" : "Lahore"})
+# print(address)
+
+# user = User(name="Harry" , address=address)
+# print(user)
+
+
+# class Comment(BaseModel):
+#     content: str
+#     replies: Optional[List['Comment']] = None
+
+# Comment.model_rebuild()
+
+# comment =  Comment(content = "Goodbye world" , replies=[Comment(content = "Hello world") , Comment(content = "Software eng is dead")])
+# print(comment)
+
+
+
+class Address(BaseModel):
+    street: str
+    city : str
+
+class User(BaseModel):
+    name: str
+    address: Address
+    createdAt: datetime
+
+    model_config = ConfigDict(json_encoders={datetime : lambda v : v.strftime('%d-%m-%Y %H:%M:%S')})
+
+
+
+address = Address(**{"street" : "Multan Road" , "city" : "Lahore"})
+print(address)
+
+user = User(name="Harry" , address=address , createdAt=datetime(2026 ,11,21 ,5, 3,2 , 3))
 print(user)
-
+print("===========================")
+print(user.model_dump())
+print("===========================")
+print(user.model_dump_json())
 
