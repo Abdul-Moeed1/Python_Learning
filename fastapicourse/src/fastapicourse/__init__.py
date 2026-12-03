@@ -1,8 +1,5 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
-from typing import List
-
+import uvicorn
 
 
 def main() -> None:
-    print("Hello from fastapicourse!")
+    uvicorn.run("fastapicourse.main:app", reload=True)
